@@ -289,6 +289,9 @@ int __array_pop(void* array);
             if(buffer[0] && buffer[strlen(buffer) - 1] == '\n'){
                 buffer[strlen(buffer) - 1] = '\0';
             }
+            else{
+                for(; !feof(file) && fgetc(file) != '\n';);
+            }
             memcpy(&buffer[64 - sizeof("...")], "...", sizeof("..."));
             if(start <= i && i <= end){
                 if(i == line_num){
