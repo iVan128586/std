@@ -286,11 +286,13 @@ int __array_pop(void* array);
                 break;
             }
             fgets(buffer, sizeof(buffer), file);
-            if(buffer[0] && buffer[strlen(buffer) - 1] == '\n'){
-                buffer[strlen(buffer) - 1] = '\0';
-            }
-            else{
-                for(; !feof(file) && fgetc(file) != '\n';);
+            if(buffer[0]){
+                if(buffer[strlen(buffer) - 1] == '\n'){
+                    buffer[strlen(buffer) - 1] = '\0';
+                }
+                else{
+                    for(; !feof(file) && fgetc(file) != '\n';);
+                }
             }
             memcpy(&buffer[64 - sizeof("...")], "...", sizeof("..."));
             if(start <= i && i <= end){
