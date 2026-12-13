@@ -542,8 +542,10 @@ char* get_arg(int* argc, char*** argv){
         }
 
         char* content = __array_allocate(sizeof(char));
-        content = array_reserve(content, fsize(file));
-        fread(content, sizeof(char), array_capacity(content), file);
+        content = array_reserve(content, fsize(file) + 1);
+        int64 readed = fread(content, sizeof(char), array_capacity(content), file);
+        array_header(content)->len = readed + 1;
+        content[readed] = '\0';
         
         return content;
     }
@@ -556,7 +558,8 @@ char* get_arg(int* argc, char*** argv){
 
         byte* content = __array_allocate(sizeof(byte));
         content = array_reserve(content, fsize(file));
-        fread(content, sizeof(byte), array_capacity(content), file);
+        int64 readed = fread(content, sizeof(byte), array_capacity(content), file);
+        array_header(content)->len = readed;
 
         return content;
     }
