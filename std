@@ -280,7 +280,7 @@ int __array_pop(void* array);
         int start = line;
         int end = start + amount - 1;
 
-        char buffer[2048];
+        char buffer[64];
         for(int i = 1;; i++){
             if(feof(file)){
                 break;
@@ -289,7 +289,7 @@ int __array_pop(void* array);
             if(buffer[0] && buffer[strlen(buffer) - 1] == '\n'){
                 buffer[strlen(buffer) - 1] = '\0';
             }
-            memcpy(&buffer[2048 - sizeof("...")], "...", sizeof("..."));
+            memcpy(&buffer[64 - sizeof("...")], "...", sizeof("..."));
             if(start <= i && i <= end){
                 if(i == line_num){
                     printf("%s% 4d |%s %s%s%s\n", dim, i, res, red, buffer, res);
